@@ -1,0 +1,79 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Resource Monitoring &amp; Analysis — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Resource Monitoring &amp; Analysis{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1">Stage 4: Intelligent Resource Analysis &amp; Benchmarking</h2>
+    <p class="small text-secondary mb-0">
+      Independent evaluation of current, previous, historical average, threshold, and per-unit production efficiency.
+    </p>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <select id="analysisRangeSelect" class="form-select form-select-sm" style="width:160px;">
+      <option value="today">Today</option>
+      <option value="7d">Last 7 Days</option>
+      <option value="30d" selected>Last 30 Days</option>
+      <option value="90d">Last 90 Days</option>
+    </select>
+    <button id="refreshInsightsBtn" class="btn btn-sm btn-eco-primary">
+      <i class="bi bi-arrow-repeat me-1"></i> Run Fresh AI Analysis
+    </button>
+  </div>
+</div>
+
+<!-- 3 Independent Resource Analysis Cards -->
+<div class="row g-3 mb-4" id="independentAnalysisCards">
+  <div class="col-12 text-center text-muted py-4">Loading resource analysis...</div>
+</div>
+
+<!-- Historical Comparison & Efficiency Charts -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-6">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Historical Performance Comparison</h3>
+          <p class="eco-card-subtitle">Current daily average vs previous period vs baseline</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="histCompareChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Daily Cost Expenditure Trend (₹)</h3>
+          <p class="eco-card-subtitle">Electricity &amp; Water billing footprint over selected window</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="costTrendChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI-Generated Insights Summary -->
+<div class="eco-card">
+  <div class="eco-card-header">
+    <div>
+      <h3 class="eco-card-title">AI-Generated Resource Insights</h3>
+      <p class="eco-card-subtitle">Contextual diagnostics grounded in stored database readings</p>
+    </div>
+    <a href="{% url 'advisor' %}" class="btn btn-sm btn-eco-outline">Open AI Advisor Chat</a>
+  </div>
+  <div class="eco-card-body">
+    <div class="row g-3" id="analysisInsightsGrid"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/analysis.js' %}"></script>
+{% endblock %}

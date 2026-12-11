@@ -1,0 +1,58 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}AI Sustainability Advisor — Eco-Pilot AI{% endblock %}
+{% block page_heading %}AI Sustainability Advisor{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1">AI-Powered Sustainability Recommendations &amp; Diagnostic Chat</h2>
+    <p class="small text-secondary mb-0">
+      Recommendations and chat responses are derived strictly from stored database readings, baselines, and tariffs (with automatic rule-based fallback).
+    </p>
+  </div>
+  <button id="regenerateRecsBtn" class="btn btn-sm btn-eco-primary">
+    <i class="bi bi-arrow-clockwise me-1"></i> Regenerate Recommendations
+  </button>
+</div>
+
+<!-- Resource-specific Structured AI Cards -->
+<div class="row g-3 mb-4" id="advisorCardsGrid">
+  <div class="col-12 text-center text-muted py-4">Loading AI sustainability diagnostics...</div>
+</div>
+
+<!-- Interactive AI Chat Interface -->
+<div class="eco-card">
+  <div class="eco-card-header flex-wrap">
+    <div>
+      <h3 class="eco-card-title">Ask Eco-Pilot AI Advisor</h3>
+      <p class="eco-card-subtitle">Query electricity spikes, water savings, waste recycling, or cost drivers for {{ selected_industry.name }}</p>
+    </div>
+  </div>
+  <div class="eco-card-body">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">Why has my electricity consumption increased?</button>
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">How can I reduce water consumption?</button>
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">How can I improve waste recycling?</button>
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">Which resource is causing the highest operational cost?</button>
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">What are my major sustainability problems?</button>
+      <button type="button" class="btn btn-sm btn-eco-outline quick-q-btn">What actions should my industry prioritize?</button>
+    </div>
+
+    <div id="chatMessagesBox" class="chat-messages-box mb-3">
+      <div class="text-center text-muted small py-4">Loading conversation...</div>
+    </div>
+
+    <form id="advisorChatForm" class="d-flex gap-2">
+      <input type="text" id="chatInput" class="form-control" placeholder="Ask a question about your industry's actual consumption data..." required />
+      <button type="submit" id="chatSendBtn" class="btn btn-eco-primary px-4">
+        <i class="bi bi-send me-1"></i> Ask
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/advisor.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Resource Data Collection — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Resource Data Collection{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1">Stage 1 &amp; 2: Resource Data Entry &amp; REST Transmission</h2>
+    <p class="small text-secondary mb-0">
+      Submit daily, weekly, or monthly consumption readings. Each submission is validated, saved to the database, and evaluated for automatic threshold alerts.
+    </p>
+  </div>
+  <span class="status-pill status-normal"><i class="bi bi-cloud-check"></i> REST API Active</span>
+</div>
+
+<!-- Resource Entry Tabs -->
+<div class="eco-card mb-4">
+  <div class="eco-card-header flex-wrap">
+    <ul class="nav nav-pills gap-1" id="entryResourceTabs" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active small fw-semibold" data-bs-toggle="pill" data-bs-target="#paneElectricity" type="button">
+          <i class="bi bi-lightning-charge me-1"></i> Electricity
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link small fw-semibold" data-bs-toggle="pill" data-bs-target="#paneWater" type="button">
+          <i class="bi bi-droplet me-1"></i> Water
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link small fw-semibold" data-bs-toggle="pill" data-bs-target="#paneWaste" type="button">
+          <i class="bi bi-recycle me-1"></i> Waste
+        </button>
+      </li>
+    </ul>
+
+    <div class="d-flex align-items-center gap-2">
+      <label for="entryIndustrySelect" class="small fw-semibold text-secondary mb-0">Industry Unit:</label>
+      <select id="entryIndustrySelect" class="form-select form-select-sm" style="max-width:270px;">
+        {% for ind in all_industries %}
+          <option value="{{ ind.id }}" {% if selected_industry and ind.id == selected_industry.id %}selected{% endif %}>
+            {{ ind.name }} ({{ ind.category }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="eco-card-body">
+    <div class="tab-content">
+      <!-- ELECTRICITY FORM -->
+      <div class="tab-pane fade show active" id="paneElectricity">
+        <form id="electricityForm" class="row g-3">
+          <input type="hidden" id="elecEditId" value="" />
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Date *</label>
+            <input type="date" id="elecDate" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Period *</label>
+            <select id="elecGranularity" class="form-select">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Electricity Consumption (kWh) *</label>
+            <input type="number" step="0.1" min="0.1" id="elecKwh" class="form-control" placeholder="e.g., 1450" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Electricity Bill Amount (₹) *</label>
+            <input type="number" step="0.01" min="0" id="elecBill" class="form-control" placeholder="e.g., 12470" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Operating Hours *</label>
+            <input type="number" step="0.1" min="0" id="elecHours" class="form-control" placeholder="e.g., 16" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Production Quantity *</label>
+            <input type="number" step="1" min="0" id="elecProd" class="form-control" placeholder="e.g., 500" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Notes (Optional)</label>
+            <input type="text" id="elecNotes" class="form-control" placeholder="Shift details, feeder meter notes..." />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-eco-primary px-4" id="elecSubmitBtn">Submit Electricity Reading</button>
+            <button type="button" class="btn btn-eco-outline d-none" id="elecCancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- WATER FORM -->
+      <div class="tab-pane fade" id="paneWater">
+        <form id="waterForm" class="row g-3">
+          <input type="hidden" id="waterEditId" value="" />
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Date *</label>
+            <input type="date" id="waterDate" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Period *</label>
+            <select id="waterGranularity" class="form-select">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Water Consumption (Litres) *</label>
+            <input type="number" step="1" min="1" id="waterLitres" class="form-control" placeholder="e.g., 12000" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Water Bill Amount (₹) *</label>
+            <input type="number" step="0.01" min="0" id="waterBill" class="form-control" placeholder="e.g., 650" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Water Source *</label>
+            <select id="waterSource" class="form-select">
+              <option value="Borewell">Borewell</option>
+              <option value="Municipal">Municipal</option>
+              <option value="Tanker">Tanker</option>
+              <option value="Recycled">Recycled</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Production Quantity *</label>
+            <input type="number" step="1" min="0" id="waterProd" class="form-control" placeholder="e.g., 500" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Notes (Optional)</label>
+            <input type="text" id="waterNotes" class="form-control" placeholder="Process line, tanker invoice..." />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-eco-primary px-4" id="waterSubmitBtn">Submit Water Reading</button>
+            <button type="button" class="btn btn-eco-outline d-none" id="waterCancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- WASTE FORM -->
+      <div class="tab-pane fade" id="paneWaste">
+        <form id="wasteForm" class="row g-3">
+          <input type="hidden" id="wasteEditId" value="" />
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Date *</label>
+            <input type="date" id="wasteDate" class="form-control" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Reporting Period *</label>
+            <select id="wasteGranularity" class="form-select">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Total Waste Generated (kg) *</label>
+            <input type="number" step="0.1" min="0.1" id="wasteTotal" class="form-control" placeholder="e.g., 230" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Recyclable Waste (kg) *</label>
+            <input type="number" step="0.1" min="0" id="wasteRecyclable" class="form-control" placeholder="e.g., 95" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Non-Recyclable Waste (kg) *</label>
+            <input type="number" step="0.1" min="0" id="wasteNonRecyclable" class="form-control" placeholder="e.g., 85" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Organic Waste (kg) *</label>
+            <input type="number" step="0.1" min="0" id="wasteOrganic" class="form-control" placeholder="e.g., 50" required />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Production Quantity (Optional)</label>
+            <input type="number" step="1" min="0" id="wasteProd" class="form-control" placeholder="e.g., 500" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Notes (Optional)</label>
+            <input type="text" id="wasteNotes" class="form-control" placeholder="Scrap batch, vendor pickup..." />
+          </div>
+          <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-eco-primary px-4" id="wasteSubmitBtn">Submit Waste Reading</button>
+            <button type="button" class="btn btn-eco-outline d-none" id="wasteCancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Historical Stored Readings Tables -->
+<div class="eco-card">
+  <div class="eco-card-header flex-wrap">
+    <div>
+      <h3 class="eco-card-title">Stored Resource Readings</h3>
+      <p class="eco-card-subtitle">Edit or delete incorrect historical entries</p>
+    </div>
+    <ul class="nav nav-tabs card-header-tabs" id="historyTabs">
+      <li class="nav-item"><button class="nav-link active small" data-history="electricity" type="button">Electricity Logs</button></li>
+      <li class="nav-item"><button class="nav-link small" data-history="water" type="button">Water Logs</button></li>
+      <li class="nav-item"><button class="nav-link small" data-history="waste" type="button">Waste Logs</button></li>
+    </ul>
+  </div>
+  <div class="eco-card-body p-0">
+    <div class="table-responsive">
+      <table class="table eco-table">
+        <thead id="historyTableHead"></thead>
+        <tbody id="historyTableBody">
+          <tr><td colspan="8" class="text-center text-muted py-4">Loading records...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/data_entry.js' %}"></script>
+{% endblock %}

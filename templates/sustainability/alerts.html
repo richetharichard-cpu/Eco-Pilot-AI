@@ -1,0 +1,60 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Alert Management — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Alert Management{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1">Stage 5: Automatic Threshold Alerts &amp; Resolution History</h2>
+    <p class="small text-secondary mb-0">
+      Warning alerts trigger at +10% above baseline and Critical alerts at +25%. Duplicate unresolved issues are consolidated automatically.
+    </p>
+  </div>
+  <a href="{% url 'settings' %}" class="btn btn-sm btn-eco-outline">
+    <i class="bi bi-sliders me-1"></i> Configure Thresholds
+  </a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="kpi-card border-danger-subtle">
+      <div class="kpi-label"><span>Critical Active Alerts</span><span class="status-pill status-critical">Red</span></div>
+      <div class="kpi-value text-danger" id="countCritical">0</div>
+      <div class="kpi-meta">Exceeds threshold by &ge; 25%</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="kpi-card border-warning-subtle">
+      <div class="kpi-label"><span>Warning Active Alerts</span><span class="status-pill status-warning">Orange</span></div>
+      <div class="kpi-value text-warning" id="countWarning">0</div>
+      <div class="kpi-meta">Exceeds threshold by &ge; 10%</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="kpi-card border-success-subtle">
+      <div class="kpi-label"><span>Resolved Alerts</span><span class="status-pill status-normal">Green</span></div>
+      <div class="kpi-value text-success" id="countResolved">0</div>
+      <div class="kpi-meta">Completed corrective actions</div>
+    </div>
+  </div>
+</div>
+
+<div class="eco-card">
+  <div class="eco-card-header flex-wrap">
+    <ul class="nav nav-pills gap-1" id="alertFilterTabs">
+      <li class="nav-item"><button class="nav-link active small" data-filter="all" type="button">All History</button></li>
+      <li class="nav-item"><button class="nav-link small" data-filter="critical" type="button">Critical</button></li>
+      <li class="nav-item"><button class="nav-link small" data-filter="warning" type="button">Warning</button></li>
+      <li class="nav-item"><button class="nav-link small" data-filter="resolved" type="button">Resolved</button></li>
+    </ul>
+  </div>
+  <div class="eco-card-body" id="alertsContainer">
+    <div class="text-center text-muted py-4">Loading alerts...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/alerts.js' %}"></script>
+{% endblock %}

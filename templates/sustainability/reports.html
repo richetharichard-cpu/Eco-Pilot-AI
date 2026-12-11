@@ -1,0 +1,72 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Reports — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Sustainability Reports{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1">Daily, Weekly &amp; Monthly Compliance Reports</h2>
+    <p class="small text-secondary mb-0">Inspect executive resource summaries and download formatted PDF or CSV reports.</p>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <div class="btn-group btn-group-sm" role="group">
+      <button type="button" class="btn btn-eco-outline report-period-btn" data-period="daily">Daily</button>
+      <button type="button" class="btn btn-eco-outline report-period-btn" data-period="weekly">Weekly</button>
+      <button type="button" class="btn btn-eco-primary report-period-btn active" data-period="monthly">Monthly</button>
+    </div>
+    <a id="downloadPdfBtn" href="/api/reports/pdf/?period=monthly" class="btn btn-sm btn-eco-primary">
+      <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+    </a>
+    <a id="downloadCsvBtn" href="/api/reports/csv/?period=monthly" class="btn btn-sm btn-eco-outline">
+      <i class="bi bi-filetype-csv me-1"></i> Export CSV
+    </a>
+  </div>
+</div>
+
+<div class="eco-card mb-4">
+  <div class="eco-card-header">
+    <div>
+      <h3 class="eco-card-title" id="reportHeaderTitle">Monthly Sustainability Report Preview</h3>
+      <p class="eco-card-subtitle" id="reportHeaderMeta">Loading...</p>
+    </div>
+  </div>
+  <div class="eco-card-body">
+    <div class="row g-3" id="reportSummaryGrid">
+      <div class="col-12 text-center text-muted py-4">Generating report preview...</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <h3 class="eco-card-title">Recorded Alerts in Report</h3>
+      </div>
+      <div class="eco-card-body p-0">
+        <div class="table-responsive">
+          <table class="table eco-table">
+            <thead>
+              <tr><th>Resource</th><th>Severity</th><th>Actual / Expected</th><th>Deviation</th></tr>
+            </thead>
+            <tbody id="reportAlertsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <h3 class="eco-card-title">AI Recommendations Included</h3>
+      </div>
+      <div class="eco-card-body" id="reportRecsBody"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/reports.js' %}"></script>
+{% endblock %}

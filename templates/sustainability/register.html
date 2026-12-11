@@ -1,0 +1,58 @@
+{% extends "base_public.html" %}
+{% block title %}Register Industry — Eco-Pilot AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="eco-card p-4">
+        <h1 class="h4 fw-bold mb-1">Register Industry Account</h1>
+        <p class="small text-secondary mb-4">Set up your SME unit to track electricity, water, and waste with custom thresholds.</p>
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-semibold" for="industry_name">Industry / Plant Name *</label>
+              <input type="text" class="form-control" id="industry_name" name="industry_name" placeholder="e.g., Kaveri Precision Castings Pvt. Ltd." required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="category">Industry Category *</label>
+              <select class="form-select" id="category" name="category" required>
+                {% for val, label in categories %}
+                  <option value="{{ val }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="location">Location (City, State) *</label>
+              <input type="text" class="form-control" id="location" name="location" placeholder="e.g., Coimbatore, Tamil Nadu" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="full_name">Administrator Name</label>
+              <input type="text" class="form-control" id="full_name" name="full_name" placeholder="e.g., Priya Nair" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="email">Work Email *</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="ops@company.in" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="password">Password *</label>
+              <input type="password" class="form-control" id="password" name="password" minlength="6" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold" for="confirm_password">Confirm Password *</label>
+              <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="6" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-eco-primary w-100 py-2 mt-4">Create Industry Workspace</button>
+        </form>
+
+        <div class="text-center small mt-3 text-secondary">
+          Already registered? <a href="{% url 'login' %}" class="fw-semibold text-decoration-none" style="color:var(--eco-forest);">Sign in here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,190 @@
+{% extends "base_public.html" %}
+{% block title %}Eco-Pilot AI — Agentic AI Sustainability Intelligence for Indian SMEs{% endblock %}
+
+{% block content %}
+<section class="py-5 border-bottom" style="background: linear-gradient(180deg, #f8faf9 0%, #ffffff 100%);">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="status-pill status-normal mb-3">
+          <i class="bi bi-shield-check"></i> Built for Indian Small &amp; Medium Enterprises
+        </span>
+        <h1 class="display-6 fw-bold text-dark mb-3" style="letter-spacing:-0.025em;">
+          Eco-Pilot AI — Sustainability Intelligence &amp; Resource Optimization
+        </h1>
+        <p class="lead text-secondary mb-4" style="font-size:1.05rem;">
+          Monitor electricity, water, and industrial waste in Indian units (kWh, Litres, kg, ₹).
+          Detect abnormal consumption automatically, calculate transparent sustainability scores,
+          and receive data-grounded AI corrective recommendations.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'login' %}" class="btn btn-eco-primary px-4 py-2">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In / Explore Demo
+          </a>
+          <a href="{% url 'register' %}" class="btn btn-eco-outline px-4 py-2">
+            <i class="bi bi-building-add me-1"></i> Register Your Industry
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="eco-card p-4">
+          <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+            <div>
+              <div class="small text-muted fw-semibold text-uppercase">Platform Objectives</div>
+              <div class="fw-bold text-dark">Operational &amp; ESG Impact</div>
+            </div>
+            <span class="demo-badge">6-Stage Workflow</span>
+          </div>
+          <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small">
+            <li class="d-flex gap-2">
+              <i class="bi bi-check2-circle text-success fs-6"></i>
+              <span><strong>Identify Inefficiencies:</strong> Compare daily/weekly/monthly usage against configurable SME baselines and production output.</span>
+            </li>
+            <li class="d-flex gap-2">
+              <i class="bi bi-check2-circle text-success fs-6"></i>
+              <span><strong>Prevent Cost Leakage:</strong> Track ₹/kWh, ₹/kL, and scrap rates with automatic Warning (+10%) and Critical (+25%) alerts.</span>
+            </li>
+            <li class="d-flex gap-2">
+              <i class="bi bi-check2-circle text-success fs-6"></i>
+              <span><strong>Explainable AI Advisor:</strong> Grounded diagnostics and actionable steps with deterministic rule-based fallback.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="mb-4">
+      <div class="small fw-semibold text-uppercase" style="color:var(--eco-forest);">Core Monitoring Pillars</div>
+      <h2 class="h4 fw-bold mt-1">Three Resource Sustainability Criteria</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="eco-card p-4 h-100">
+          <div class="kpi-icon mb-3"><i class="bi bi-lightning-charge"></i></div>
+          <h3 class="h6 fw-bold">1. Electricity Consumption</h3>
+          <p class="small text-secondary mb-2">
+            Track kWh intake, electricity bills (₹), operating hours, and production output to isolate idle load and tariff spikes.
+          </p>
+          <div class="small text-muted mono">Units: kWh · ₹/kWh · kWh/unit</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="eco-card p-4 h-100">
+          <div class="kpi-icon mb-3"><i class="bi bi-droplet"></i></div>
+          <h3 class="h6 fw-bold">2. Water Consumption</h3>
+          <p class="small text-secondary mb-2">
+            Monitor intake in Litres &amp; Kilolitres across Borewell, Municipal, Tanker, and Recycled sources to cut freshwater dependence.
+          </p>
+          <div class="small text-muted mono">Units: Litres · kL · ₹/kL</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="eco-card p-4 h-100">
+          <div class="kpi-icon mb-3"><i class="bi bi-recycle"></i></div>
+          <h3 class="h6 fw-bold">3. Waste Generation</h3>
+          <p class="small text-secondary mb-2">
+            Track total, recyclable, non-recyclable, and organic waste (kg / metric tonnes) to improve shop-floor recovery rates.
+          </p>
+          <div class="small text-muted mono">Units: kg · Metric Tonnes · % Recycled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 border-top border-bottom" style="background:var(--eco-bg);">
+  <div class="container">
+    <div class="mb-4">
+      <div class="small fw-semibold text-uppercase" style="color:var(--eco-forest);">System Architecture</div>
+      <h2 class="h4 fw-bold mt-1">Six-Stage Sustainability Intelligence Methodology</h2>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 1</span>
+          <h3 class="h6 fw-bold">Manual Resource Data Collection</h3>
+          <p class="small text-secondary mb-0">Daily, weekly, and monthly entry forms for Electricity, Water, and Waste with edit &amp; delete controls.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 2</span>
+          <h3 class="h6 fw-bold">REST API Data Transmission</h3>
+          <p class="small text-secondary mb-0">Validated JSON transmission over REST endpoints with instant error handling and status notifications.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 3</span>
+          <h3 class="h6 fw-bold">Structured Database Storage</h3>
+          <p class="small text-secondary mb-0">SQLite/PostgreSQL-ready relational storage for industries, readings, thresholds, alerts, and AI logs.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 4</span>
+          <h3 class="h6 fw-bold">AI-Powered Resource Analysis</h3>
+          <p class="small text-secondary mb-0">Compares current, previous, historical average, and per-unit efficiency; generates contextual AI recommendations.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 5</span>
+          <h3 class="h6 fw-bold">Automatic Alert Generation</h3>
+          <p class="small text-secondary mb-0">Triggers deduplicated Warning (+10%) and Critical (+25%) alerts with acknowledge &amp; resolution tracking.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stage-card">
+          <span class="stage-number">STAGE 6</span>
+          <h3 class="h6 fw-bold">Interactive Dashboard &amp; Reports</h3>
+          <p class="small text-secondary mb-0">Live KPI cards, Chart.js analytics, date range filtering, transparent Sustainability Score, and PDF exports.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if demo_industries %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+      <div>
+        <div class="small fw-semibold text-uppercase" style="color:var(--eco-forest);">Pre-Loaded Dataset</div>
+        <h2 class="h4 fw-bold mt-1 mb-0">Simulated Indian SME Demonstration Units</h2>
+      </div>
+      <span class="demo-badge"><i class="bi bi-info-circle"></i> Simulated Demo Data — Not Real Company Records</span>
+    </div>
+    <div class="eco-card overflow-hidden">
+      <div class="table-responsive">
+        <table class="table eco-table">
+          <thead>
+            <tr>
+              <th>Demonstration Industry</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Dataset Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ind in demo_industries %}
+              <tr>
+                <td class="fw-semibold">{{ ind.name }}</td>
+                <td>{{ ind.category }}</td>
+                <td>{{ ind.location }}</td>
+                <td><span class="demo-badge">Simulated (45 Days)</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,353 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Overview Dashboard — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Sustainability Overview{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h2 class="h5 fw-bold mb-1" id="dashIndustryTitle">{{ selected_industry.name|default:"Industry Overview" }}</h2>
+    <div class="small text-secondary" id="dashIndustryMeta">
+      {{ selected_industry.category }} · {{ selected_industry.location }}
+      {% if selected_industry.is_simulated %}
+        · <span class="text-dark fw-medium">Simulated Demonstration Dataset</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <div class="btn-group btn-group-sm" role="group" aria-label="Date range filter">
+      <button type="button" class="btn btn-eco-outline range-btn" data-range="today">Today</button>
+      <button type="button" class="btn btn-eco-outline range-btn" data-range="7d">Last 7 Days</button>
+      <button type="button" class="btn btn-eco-primary range-btn active" data-range="30d">Last 30 Days</button>
+      <button type="button" class="btn btn-eco-outline range-btn" data-range="90d">Last 90 Days</button>
+      <button type="button" class="btn btn-eco-outline range-btn" data-range="custom">Custom</button>
+    </div>
+    <div id="customDateInputs" class="d-none align-items-center gap-1">
+      <input type="date" id="customStartDate" class="form-control form-control-sm" />
+      <span class="small text-muted">to</span>
+      <input type="date" id="customEndDate" class="form-control form-control-sm" />
+      <button type="button" id="applyCustomDateBtn" class="btn btn-sm btn-eco-primary">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- 6 Required KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Total Electricity Consumption</span>
+        <span class="kpi-icon"><i class="bi bi-lightning-charge"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiElectricity">—</div>
+      <div class="kpi-meta" id="kpiElectricityMeta">Loading...</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Total Water Consumption</span>
+        <span class="kpi-icon"><i class="bi bi-droplet"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiWater">—</div>
+      <div class="kpi-meta" id="kpiWaterMeta">Loading...</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Total Waste Generated</span>
+        <span class="kpi-icon"><i class="bi bi-recycle"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiWaste">—</div>
+      <div class="kpi-meta" id="kpiWasteMeta">Loading...</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Active Alerts</span>
+        <span class="kpi-icon"><i class="bi bi-exclamation-triangle"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiAlerts">—</div>
+      <div class="kpi-meta" id="kpiAlertsMeta">Loading...</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Sustainability Score</span>
+        <span class="kpi-icon"><i class="bi bi-award"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiScore">—</div>
+      <div class="kpi-meta" id="kpiScoreMeta">Loading...</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-4">
+    <div class="kpi-card">
+      <div class="kpi-label">
+        <span>Estimated Resource Cost</span>
+        <span class="kpi-icon"><i class="bi bi-currency-rupee"></i></span>
+      </div>
+      <div class="kpi-value" id="kpiCost">—</div>
+      <div class="kpi-meta" id="kpiCostMeta">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Resource Status & Transparent Sustainability Score Breakdown -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-5">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Sustainability Score Breakdown</h3>
+          <p class="eco-card-subtitle">Weighted transparent index (0–100)</p>
+        </div>
+        <button class="btn btn-sm btn-eco-outline" type="button" data-bs-toggle="collapse" data-bs-target="#scoreFormulaCollapse">
+          Formula
+        </button>
+      </div>
+      <div class="eco-card-body">
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Electricity Efficiency (35% weight)</span>
+            <strong class="tabular-nums" id="subScoreElec">—</strong>
+          </div>
+          <div class="progress" style="height:8px;">
+            <div id="barElec" class="progress-bar bg-success" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Water Efficiency (35% weight)</span>
+            <strong class="tabular-nums" id="subScoreWater">—</strong>
+          </div>
+          <div class="progress" style="height:8px;">
+            <div id="barWater" class="progress-bar bg-success" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="mb-2">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>Waste Management &amp; Recycling (30% weight)</span>
+            <strong class="tabular-nums" id="subScoreWaste">—</strong>
+          </div>
+          <div class="progress" style="height:8px;">
+            <div id="barWaste" class="progress-bar bg-success" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="collapse mt-3" id="scoreFormulaCollapse">
+          <div class="p-2 rounded bg-light border small text-secondary" id="scoreFormulaText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Current Resource Status vs Threshold</h3>
+          <p class="eco-card-subtitle">Latest reported daily equivalent compared to unit baseline</p>
+        </div>
+        <a href="{% url 'data_entry' %}" class="btn btn-sm btn-eco-primary">
+          <i class="bi bi-plus-lg me-1"></i> Log Reading
+        </a>
+      </div>
+      <div class="eco-card-body p-0">
+        <div class="table-responsive">
+          <table class="table eco-table">
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Latest Daily</th>
+                <th>Baseline</th>
+                <th>Deviation</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resourceStatusBody">
+              <tr><td colspan="5" class="text-center text-muted py-4">Loading status...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Electricity Visualizations -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Electricity Consumption Trend &amp; Threshold (kWh)</h3>
+          <p class="eco-card-subtitle">Daily usage vs configured daily threshold</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="elecTrendChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Monthly Electricity &amp; Cost Analysis (₹)</h3>
+          <p class="eco-card-subtitle">Aggregated monthly kWh &amp; bill expenditure</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="elecMonthlyChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Water Visualizations -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Water Usage Trend &amp; Baseline (Litres)</h3>
+          <p class="eco-card-subtitle">Daily water intake vs threshold</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="waterTrendChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Water Source Distribution &amp; Monthly Intake</h3>
+          <p class="eco-card-subtitle">Borewell, Municipal, Tanker &amp; Recycled mix</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="row g-2 align-items-center">
+          <div class="col-sm-6">
+            <div class="chart-container-sm"><canvas id="waterSourceChart"></canvas></div>
+          </div>
+          <div class="col-sm-6">
+            <div class="chart-container-sm"><canvas id="waterMonthlyChart"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Waste Visualizations -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Waste Generation Trends (kg)</h3>
+          <p class="eco-card-subtitle">Total waste vs recyclable, non-recyclable &amp; organic streams</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="wasteTrendChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Recyclable vs Non-Recyclable Split</h3>
+          <p class="eco-card-subtitle">Selected period composition (kg)</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container"><canvas id="wasteSplitChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Cross-Resource & Industry Visualizations -->
+<div class="row g-3 mb-4">
+  <div class="col-lg-4">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Resource Consumption Comparison</h3>
+          <p class="eco-card-subtitle">% of configured threshold (100% = baseline)</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container-sm"><canvas id="resourceCompareChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Industry Sustainability Benchmark</h3>
+          <p class="eco-card-subtitle">Overall score across registered SMEs</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container-sm"><canvas id="industryPerfChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="eco-card h-100">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Alerts &amp; Severity Distribution</h3>
+          <p class="eco-card-subtitle">Critical, Warning &amp; Resolved count</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <div class="chart-container-sm"><canvas id="alertDistChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Active Alerts -->
+<div class="eco-card">
+  <div class="eco-card-header">
+    <div>
+      <h3 class="eco-card-title">Recent Active Alerts</h3>
+      <p class="eco-card-subtitle">Automatically generated threshold violations</p>
+    </div>
+    <a href="{% url 'alerts' %}" class="btn btn-sm btn-eco-outline">Manage All Alerts</a>
+  </div>
+  <div class="eco-card-body p-0">
+    <div class="table-responsive">
+      <table class="table eco-table">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Severity</th>
+            <th>Actual vs Expected</th>
+            <th>Deviation</th>
+            <th>Reason &amp; AI Action</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="recentAlertsBody">
+          <tr><td colspan="6" class="text-center text-muted py-4">Loading alerts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}Settings — Eco-Pilot AI{% endblock %}
+{% block page_heading %}Industry &amp; Threshold Settings{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <!-- Industry & Threshold Configuration -->
+  <div class="col-lg-7">
+    <div class="eco-card mb-4">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Industry Information &amp; Configurable Thresholds</h3>
+          <p class="eco-card-subtitle">Thresholds determine Sustainability Score &amp; Warning/Critical alerts for the active unit</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <form id="industrySettingsForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Industry Name</label>
+            <input type="text" id="setIndName" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Category</label>
+            <select id="setIndCategory" class="form-select">
+              {% for val, label in categories %}
+                <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Location (City, State)</label>
+            <input type="text" id="setIndLocation" class="form-control" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Production Unit Label</label>
+            <input type="text" id="setIndUnitLabel" class="form-control" placeholder="e.g., machined parts, kg fabric" />
+          </div>
+
+          <div class="col-12"><hr class="my-1" /><div class="small fw-bold text-uppercase text-muted">Daily Baseline Thresholds</div></div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Electricity (kWh / day)</label>
+            <input type="number" step="1" min="1" id="setElecThresh" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Water (Litres / day)</label>
+            <input type="number" step="10" min="1" id="setWaterThresh" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Waste (kg / day)</label>
+            <input type="number" step="1" min="1" id="setWasteThresh" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Warning Trigger (% excess)</label>
+            <input type="number" step="1" min="1" id="setWarnPct" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Critical Trigger (% excess)</label>
+            <input type="number" step="1" min="2" id="setCritPct" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Target Recycling (%)</label>
+            <input type="number" step="1" min="0" max="100" id="setTargetRec" class="form-control" required />
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Elec Tariff (₹ / kWh)</label>
+            <input type="number" step="0.1" min="0.1" id="setElecRate" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Water Rate (₹ / kL)</label>
+            <input type="number" step="0.5" min="0.1" id="setWaterRate" class="form-control" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Waste Disposal (₹ / kg)</label>
+            <input type="number" step="0.1" min="0.1" id="setWasteRate" class="form-control" required />
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-eco-primary px-4">Save Industry &amp; Thresholds</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Profile & Data Management -->
+  <div class="col-lg-5">
+    <div class="eco-card mb-4">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">User Settings</h3>
+          <p class="eco-card-subtitle">Profile &amp; alert notification preferences</p>
+        </div>
+      </div>
+      <div class="eco-card-body">
+        <form id="userSettingsForm" class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">First Name</label>
+            <input type="text" id="profFirst" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Last Name</label>
+            <input type="text" id="profLast" class="form-control" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Email</label>
+            <input type="email" id="profEmail" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Designation</label>
+            <input type="text" id="profDesig" class="form-control" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Phone</label>
+            <input type="text" id="profPhone" class="form-control" />
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="profEmailAlerts" />
+              <label class="form-check-label small" for="profEmailAlerts">Enable threshold alert notifications</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-eco-primary px-4">Update Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="eco-card">
+      <div class="eco-card-header">
+        <div>
+          <h3 class="eco-card-title">Data Management</h3>
+          <p class="eco-card-subtitle">Manage demonstration dataset &amp; manual records</p>
+        </div>
+      </div>
+      <div class="eco-card-body d-flex flex-column gap-2">
+        <button id="reloadDemoBtn" type="button" class="btn btn-eco-outline text-start">
+          <i class="bi bi-database-fill-up me-2"></i> Reload Simulated Indian SME Demo Data (45 Days)
+        </button>
+        <button id="clearCustomBtn" type="button" class="btn btn-outline-danger text-start">
+          <i class="bi bi-trash3 me-2"></i> Clear Manual Entries for Current Industry
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/settings.js' %}"></script>
+{% endblock %}
